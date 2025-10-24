@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navbar Example</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .navbar-custom {
+      background-color: #fff;
+      border-bottom: 1px solid #eaeaea;
+    }
+
+    .search-box {
+      border-radius: 50px;
+      background-color: #f5f7f9;
+      padding: 6px 15px;
+      width: 285px;
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+    }
+
+    .navbar-nav .nav-link {
+      font-weight: 500;
+      color: #000;
+      margin-right: 15px;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #e63946;
+    }
+
+    .icon-btn {
+      font-size: 1.3rem;
+      margin-left: 15px;
+      cursor: pointer;
+      color: #000;
+    }
+
+    .carousel-item {
+      height: 500px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      top: 25%;
+      left: 8%;
+      text-align: left;
+      color: white;
+    }
+
+    .carousel-caption h2 {
+      font-weight: 700;
+      font-size: 2.5rem;
+    }
+
+    .carousel-caption p {
+      font-size: 1.2rem;
+      margin: 10px 0;
+    }
+
+    .carousel-caption .btn {
+      background: #fff;
+      color: #000;
+      font-weight: bold;
+      border-radius: 50px;
+      padding: 10px 25px;
+    }
+
+    .offer-strip {
+      background-color: #f9d342;
+      padding: 10px 0;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .features-section {
+      background-color: #f5f9fd;
+      padding: 20px 0;
+    }
+
+    .feature-box {
+      text-align: center;
+    }
+
+    .feature-box img {
+      height: 50px;
+      margin-bottom: 10px;
+    }
+
+    .feature-box h6 {
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .feature-box p {
+      margin: 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    body {
+      background-color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .section-title span {
+      color: red;
+    }
+
+    .product-card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .badge-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #000;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .product-img {
+      height: 200px;
+      object-fit: cover;
+      width: 100%;
+    }
+
+    .tag {
+      background: #FFD600;
+      padding: 4px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px 6px 0 0;
+      display: inline-block;
+    }
+
+    .rating {
+      background: #FFD600;
+      padding: 2px 6px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: bold;
+      float: right;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 8px 0 0 0;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: #777;
+      font-size: 14px;
+    }
+
+    .discount {
+      color: green;
+      font-size: 14px;
+      font-weight: 600;
+      margin-left: 5px;
+    }
+
+    body {
+      background-color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .section-title span {
+      color: red;
+      border-bottom: 2px solid red;
+      padding-bottom: 2px;
+    }
+
+    .category-card {
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .category-card img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      border-radius: 50%;
+      background-color: #f2f5f7;
+      padding: 10px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+
+    .category-card img:hover {
+      background-color: #e3e8eb;
+    }
+
+    .category-card h6 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    body {
+      background: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .product-card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .badge-new {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: black;
+      color: white;
+      font-size: 12px;
+      padding: 5px 10px;
+      border-radius: 6px;
+    }
+
+    .feature-tag {
+      background: #FFD700;
+      color: #000;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 5px;
+      text-align: center;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #000;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      font-size: 14px;
+      margin-left: 5px;
+    }
+
+    .discount {
+      color: green;
+      font-size: 14px;
+      margin-left: 5px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 500;
+    }
+
+    .section-title b {
+      font-weight: 700;
+      border-bottom: 2px solid red;
+      /* underline under "Nirvana" */
+    }
+
+    .view-all {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #0d6efd;
+      text-decoration: none;
+    }
+
+    .view-all:hover {
+      text-decoration: underline;
+    }
+
+    .banner-img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 15px;
+    }
+
+    .section-title b {
+      border-bottom: 2px solid red;
+      /* underline effect */
+    }
+
+    .view-all {
+      color: #0d6efd;
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .view-all:hover {
+      text-decoration: underline;
+    }
+
+    .product-card {
+      border: none;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .badge-new {
+      background: black;
+      color: white;
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 6px;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+    }
+
+    .card-img-top {
+      border-bottom: 4px solid #ffc107;
+      /* yellow strip */
+      border-radius: 0;
+    }
+
+    .highlight-label {
+      background: #ffc107;
+      font-weight: 600;
+      text-align: center;
+      padding: 4px;
+      border-radius: 0 0 12px 12px;
+      font-size: 0.9rem;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #000;
+    }
+
+    body {
+      background: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 20px 0;
+    }
+
+    .section-title span {
+      font-weight: normal;
+    }
+
+    .product-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .badge-custom {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: black;
+      color: white;
+      font-size: 0.75rem;
+      padding: 5px 10px;
+      border-radius: 5px;
+    }
+
+    .product-img {
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .highlight-text {
+      background: #FFD100;
+      padding: 5px 10px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      border-radius: 0 0 10px 10px;
+    }
+
+    .price {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: black;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-left: 8px;
+      font-size: 0.9rem;
+    }
+
+    .discount {
+      color: green;
+      font-weight: bold;
+      margin-left: 8px;
+      font-size: 0.9rem;
+    }
+
+    .rating {
+      background: #FFD100;
+      font-size: 0.8rem;
+      padding: 3px 8px;
+      border-radius: 12px;
+      margin-left: 5px;
+    }
+    .lifestyle-card .card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.lifestyle-card .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.lifestyle-card .card-img-top {
+    height: 250px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.lifestyle-card .card-title {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.lifestyle-card .btn {
+    background-color: #0d6efd;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.lifestyle-card .btn:hover {
+    background-color: #0056b3;
+    text-decoration: none;
+}
+.product-card .card {
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card .card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-card .card-img-top {
+    height: 180px;
+    object-fit: contain;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.product-card .card-body {
+    padding: 10px;
+}
+
+.product-card .badge {
+    font-size: 0.85rem;
+    padding: 5px 10px;
+    margin-bottom: 10px;
+}
+
+.product-card .card-title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.product-card .card-text {
+    font-size: 0.875rem;
+    margin-bottom: 10px;
+}
+
+.product-card .rating {
+    font-size: 1rem;
+    color: #ff9800;
+    margin-bottom: 10px;
+}
+
+.product-card .price {
+    margin-bottom: 10px;
+}
+
+.product-card .price-old {
+    text-decoration: line-through;
+    color: #888;
+    margin-right: 5px;
+}
+
+.product-card .price-new {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #d32f2f;
+}
+
+.product-card .btn {
+    background-color: #0d6efd;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+}
+
+.product-card .btn:hover {
+    background-color: #0056b3;
+}
+.blog-card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      height: 100%;
+    }
+    .blog-card:hover {
+      transform: translateY(-5px);
+    }
+    .blog-card img {
+      height: 180px;
+      object-fit: cover;
+      width: 100%;
+    }
+    .blog-card .card-body {
+      padding: 15px;
+    }
+    .blog-card .date {
+      font-size: 14px;
+      color: #777;
+    }
+    .blog-card h5 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 10px 0;
+    }
+    .blog-card p {
+      font-size: 14px;
+      color: #555;
+    }
+    .read-more {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #000;
+      border: 1px solid #ddd;
+      border-radius: 20px;
+      padding: 6px 16px;
+      transition: all 0.3s ease;
+    }
+    .read-more:hover {
+      background: #000;
+      color: #fff;
+    }
+    .blog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+    }
+    .blog-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .nav-pills .nav-link.active {
+      background-color: #000;
+    }
+    .press-section {
+      background: #f9fbfc;
+      padding: 40px 20px;
+      border-radius: 10px;
+    }
+    .press-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+    .press-title span {
+      border-bottom: 3px solid red;
+      padding-bottom: 2px;
+    }
+    .press-logo {
+      background: #d8e0e5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 220px;
+      border-radius: 8px;
+    }
+    .press-logo img {
+      max-height: 80px;
+      max-width: 100%;
+    }
+    .press-quote {
+      font-size: 18px;
+      color: #555;
+      line-height: 1.6;
+      text-align: center;
+      padding: 20px;
+    }
+    .press-quote i {
+      font-size: 28px;
+      color: #333;
+    }
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      background-color: #d9dee2;
+      border-radius: 50%;
+      padding: 10px;
+    }
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: auto;
+    }
+    .footer {
+      background: #eaf4f9;
+      font-size: 14px;
+    }
+    .footer h6 {
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+    .footer ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer ul li {
+      margin-bottom: 8px;
+    }
+    .footer ul li a {
+      text-decoration: none;
+      color: #000;
+      transition: color 0.3s ease;
+    }
+    .footer ul li a:hover {
+      color: #e63946;
+    }
+    .subscribe-box {
+      max-width: 400px;
+    }
+    .subscribe-input {
+      border-radius: 8px 0 0 8px;
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    .subscribe-btn {
+      border-radius: 0 8px 8px 0;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 10px 15px;
+      transition: all 0.3s ease;
+    }
+    .subscribe-btn:hover {
+      background: #000;
+      color: #fff;
+    }
+    .footer-bottom {
+      border-top: 1px solid #ccc;
+      padding: 20px 0;
+      font-size: 13px;
+      text-align: center;
+    }
+    .footer-bottom .social-icons a {
+      margin: 0 8px;
+      color: #000;
+      font-size: 18px;
+      transition: color 0.3s ease;
+    }
+    .footer-bottom .social-icons a:hover {
+      color: #e63946;
+    }
+
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Top Offer Bar -->
+  <div class="text-center py-1" style="background-color:#f1f6f9; font-size:14px;">
+    Get additional 5% off on Prepaid Orders | Code: <strong>PAYDAY</strong> |
+    <a href="#" class="text-decoration-underline">Shop Now</a>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container-fluid px-4">
+      <!-- Logo -->
+      <a class="navbar-brand" href="#">
+        <img
+          src="https://www.boat-lifestyle.com/cdn/shop/files/boAt_logo_black_24889e30-925c-4185-a028-9fef497a8e44.svg?v=1732879339"
+          alt="logo" width="70" height="40">
+      </a>
+
+      <!-- Toggle button -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu items -->
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button"
+              data-bs-toggle="dropdown">Categories</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Earbuds</a></li>
+              <li><a class="dropdown-item" href="#">Headphones</a></li>
+              <li><a class="dropdown-item" href="#">Smartwatches</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button"
+              data-bs-toggle="dropdown">boAt Personalisation</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Earbuds</a></li>
+              <li><a class="dropdown-item" href="#">Headphones</a></li>
+              <li><a class="dropdown-item" href="#">Smartwatches</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="CorporateOrdersDropdown" role="button"
+              data-bs-toggle="dropdown">Corporate Orders</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Earbuds</a></li>
+              <li><a class="dropdown-item" href="#">Headphones</a></li>
+              <li><a class="dropdown-item" href="#">Smartwatches</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="GiftingStoreDropdown" role="button"
+              data-bs-toggle="dropdown">Gifting Store</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Earbuds</a></li>
+              <li><a class="dropdown-item" href="#">Headphones</a></li>
+              <li><a class="dropdown-item" href="#">Smartwatches</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="moreDropdown" role="button"
+              data-bs-toggle="dropdown">More</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#">Support</a></li>
+              <li><a class="dropdown-item" href="#">About Us</a></li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- Search box -->
+        <form class="d-flex align-items-center me-3">
+          <div class="search-box d-flex align-items-center">
+            <i class="bi bi-search me-2"></i>
+            <input type="text" placeholder='Search "Smartwatches"'>
+          </div>
+        </form>
+
+        <!-- Icons -->
+        <i class="bi bi-lightning-charge-fill icon-btn"></i>
+        <i class="bi bi-bag icon-btn"></i>
+      </div>
+    </div>
+  </nav>
+  <!-- Carousel -->
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+
+    <!-- Indicators -->
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+    </div>
+    <!-- Slides -->
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active"
+        style="background-image: url('https://www.boat-lifestyle.com/cdn/shop/files/Artboard_1_1_768c4349-781f-4e75-8c07-c57680ffb4cc_1440x.png?v=1757316755');">
+        <div class="carousel-caption">
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item"
+        style="background-image: url('https://www.boat-lifestyle.com/cdn/shop/files/Artboard_copy_4_2fcd7516-e3be-441b-b18c-b1d16ec1ebc6_1600x.png?v=1756275440');">
+        <div class="carousel-caption">
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-item"
+        style="background-image: url('https://www.boat-lifestyle.com/cdn/shop/files/desktop_banner_eae66d9b-996f-4a84-b945-b8df00a062ad_1600x.png?v=1750938656');">
+        <div class="carousel-caption">
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+  <!-- Yellow Offer Strip -->
+  <div class="offer-strip">
+    0% EMI on UPI | Powered by Snapmint | IndusInd Bank | Yes Bank
+  </div>
+  <!-- Features Section -->
+  <div class="features-section">
+    <div class="container">
+      <div class="row text-center">
+
+        <!-- Warranty -->
+        <div class="col-6 col-md-3 feature-box">
+          <img src="https://www.boat-lifestyle.com/cdn/shop/files/jshf_2-01-final-01_small.svg?v=1744365804"
+            alt="Warranty">
+          <h6>12+3 Months</h6>
+          <p>Warranty</p>
+        </div>
+
+        <!-- GST -->
+        <div class="col-6 col-md-3 feature-box">
+          <img src="https://www.boat-lifestyle.com/cdn/shop/files/Group_334302_small.svg?v=1682336123" alt="GST">
+          <h6>GST</h6>
+          <p>Billing</p>
+        </div>
+
+        <!-- Free Delivery -->
+        <div class="col-6 col-md-3 feature-box">
+          <img src="https://www.boat-lifestyle.com/cdn/shop/files/Group_334303_small.svg?v=1682336123" alt="Delivery">
+          <h6>Free Express</h6>
+          <p>Delivery*</p>
+        </div>
+
+        <!-- Replacement -->
+        <div class="col-6 col-md-3 feature-box">
+          <img src="https://www.boat-lifestyle.com/cdn/shop/files/Group_334304_small.svg?v=1682336123"
+            alt="Replacement">
+          <h6>7-day</h6>
+          <p>Replacement</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Cards Row -->
+  <div class="row g-4">
+
+    <!-- Product 1 -->
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="card product-card position-relative">
+        <span class="badge-top bg-success">EXTRA ₹100 OFF</span>
+        <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/701_ANC.png?v=1756381019" class="product-img"
+          alt="boAt Airdopes">
+        <div class="p-2">
+          <div>
+            <span class="tag">50 Hrs Playback</span>
+            <span class="rating">★ 4.7</span>
+          </div>
+          <h6 class="mt-2">boAt Airdopes Prime 701 ANC</h6>
+          <p class="price">₹2,199 <br>
+            <span class="old-price">₹7,990</span>
+            <span class="discount">72% off</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="card product-card position-relative">
+        <span class="badge-top bg-danger">New Launch</span>
+        <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/Rockerz_110.jpg?v=1698387127"
+          class="product-img" alt="boAt Rockerz">
+        <div class="p-2">
+          <div>
+            <span class="tag">40 Hours Playback</span>
+            <span class="rating">★ 4.8</span>
+          </div>
+          <h6 class="mt-2">boAt Rockerz 110</h6>
+          <p class="price">₹899 <br>
+            <span class="old-price">₹2,490</span>
+            <span class="discount">64% off</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="card product-card position-relative">
+        <span class="badge-top bg-success">EXTRA ₹100 OFF</span>
+        <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/AD_311_Pro.jpg?v=1716880848"
+          class="product-img" alt="boAt Airdopes 311">
+        <div class="p-2">
+          <div>
+            <span class="tag">50 Hours Playback</span>
+            <span class="rating">★ 4.6</span>
+          </div>
+          <h6 class="mt-2">boAt Airdopes 311 PRO</h6>
+          <p class="price">₹999 <br>
+            <span class="old-price">₹4,990</span>
+            <span class="discount">80% off</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="card product-card position-relative">
+        <span class="badge-top bg-danger">New Launch</span>
+        <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/st_call_3_plus_1.png?v=1741243132"
+          class="product-img" alt="boAt Watch">
+        <div class="p-2">
+          <div>
+            <span class="tag">BT Calling</span>
+            <span class="rating">★ 4.9</span>
+          </div>
+          <h6 class="mt-2">boAt Storm Call 3 Plus</h6>
+          <p class="price">₹1,449 <br>
+            <span class="old-price">₹7,499</span>
+            <span class="discount">81% off</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="card product-card position-relative">
+        <span class="badge-top bg-warning text-dark">Trending</span>
+        <img
+          src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/1_fdcbadf5-5d2d-4ce3-9018-ee3e535fb60b.png?v=1745236290"
+          class="product-img" alt="boAt Stone">
+        <div class="p-2">
+          <div>
+            <span class="tag">12 Hours Playback</span>
+            <span class="rating">★ 4.8</span>
+          </div>
+          <h6 class="mt-2">boAt Stone 350</h6>
+          <p class="price">₹1,799 <br>
+            <span class="old-price">₹3,490</span>
+            <span class="discount">48% off</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="card product-card position-relative">
+        <span class="badge-top bg-success">EXTRA ₹100 OFF</span>
+        <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/300_bLACK-min.png?v=1725983268"
+          class="product-img" alt="boAt EnergyShroom">
+        <div class="p-2">
+          <div>
+            <span class="tag">10000mAh Battery</span>
+            <span class="rating">★ 5.0</span>
+          </div>
+          <h6 class="mt-2">boAt EnergyShroom PB300 Pro</h6>
+          <p class="price">₹1,399 <br>
+            <span class="old-price">₹3,499</span>
+            <span class="discount">60% off</span>
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  </div>
+  <div class="container my-5">
+    <!-- Section Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="section-title">Shop by <span>Categories</span></h2>
+      <a href="#" class="text-primary text-decoration-none fw-bold">View All →</a>
+    </div>
+
+    <!-- Categories Grid -->
+    <div class="row text-center g-4">
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="category-card">
+          <img src="https://www.boat-lifestyle.com/cdn/shop/files/True-wireless-earbuds_small.png?v=1684842854"
+            alt="True Wireless">
+          <h6>True Wireless Earbuds</h6>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="category-card">
+          <img
+            src="https://www.boat-lifestyle.com/cdn/shop/files/Neckbands_bc6343f4-622f-4ebd-bb36-205643c3bf78_small.png?v=1684842854"
+            alt="Neckbands">
+          <h6>Neckbands</h6>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="category-card">
+          <img
+            src="https://www.boat-lifestyle.com/cdn/shop/files/Smartwatches_88f12bcf-24bd-4e3a-aacb-ecc204f62179_small.png?v=1684842853"
+            alt="Smart Watches">
+          <h6>Smart Watches</h6>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="category-card">
+          <img
+            src="https://www.boat-lifestyle.com/cdn/shop/files/nirvana_52689447-c1bb-4bb8-8fa0-0496e3715fc0_small.png?v=1727229889"
+            alt="Nirvana">
+          <h6>Nirvana</h6>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="category-card">
+          <img src="https://www.boat-lifestyle.com/cdn/shop/files/Wireless-Headphones_small.png?v=1684842854"
+            alt="Wireless Headphones">
+          <h6>Wireless Headphones</h6>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="category-card">
+          <img src="https://www.boat-lifestyle.com/cdn/shop/files/Wireless-Speaker_small.png?v=1684842854"
+            alt="Wireless Speakers">
+          <h6>Wireless Speakers</h6>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="category-card">
+          <img src="https://www.boat-lifestyle.com/cdn/shop/files/Wired-Headphones_small.png?v=1684842854"
+            alt="Wired Headphones">
+          <h6>Wired Headphones</h6>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="category-card">
+          <img src="https://www.boat-lifestyle.com/cdn/shop/files/Wired-Earphones_small.png?v=1684842854"
+            alt="Wired Earphones">
+          <h6>Wired Earphones</h6>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="category-card">
+          <img
+            src="https://www.boat-lifestyle.com/cdn/shop/files/Soundbars_d9a7bdfd-e780-4581-ab85-f2e86f84cd28_small.png?v=1684842854"
+            alt="Soundbars">
+          <h6>Soundbars</h6>
+        </div>
+      </div>
+
+      <div class="col-6 col-md-3 col-lg-2">
+        <div class="category-card">
+          <img src="https://www.boat-lifestyle.com/cdn/shop/files/Gaming-Headphones_small.png?v=1684842853"
+            alt="Gaming Headphones">
+          <h6>Gaming Headphones</h6>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <body class="p-4">
+
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3><b>Top Picks</b> For You</h3>
+        <a href="#" class="text-decoration-none">View All →</a>
+      </div>
+
+      <!-- Tabs -->
+      <ul class="nav nav-tabs mb-4">
+        <li class="nav-item">
+          <a class="nav-link active" href="#">New Launches</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Personalisation</a>
+        </li>
+      </ul>
+
+      <!-- Products Row -->
+      <div class="row g-4">
+
+        <!-- Product Card -->
+        <div class="col-md-4 col-lg-2">
+          <div class="card product-card position-relative">
+            <span class="badge-new">New Launch</span>
+            <img src="https://via.placeholder.com/200x150" class="card-img-top" alt="Product">
+            <div class="feature-tag">160W R.M.S</div>
+            <div class="card-body">
+              <h6 class="card-title">boAt Aavante 2.1 1650</h6>
+              <p class="price">₹6,999
+                <span class="old-price">₹27,990</span>
+                <span class="discount">75% off</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Another Product -->
+        <div class="col-md-4 col-lg-2">
+          <div class="card product-card position-relative">
+            <span class="badge-new">New Launch</span>
+            <img src="https://via.placeholder.com/200x150" class="card-img-top" alt="Product">
+            <div class="feature-tag">In-Built Mic</div>
+            <div class="card-body">
+              <h6 class="card-title">Bassheads 213L</h6>
+              <p class="price">₹699
+                <span class="old-price">₹890</span>
+                <span class="discount">20% off</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- Add more products like above -->
+        <div class="container my-4">
+          <!-- Header Row -->
+          <div class="d-flex justify-content-between align-items-center">
+            <h3 class="section-title">
+              Explore <b>Nirvana</b>
+            </h3>
+            <a href="#" class="view-all">View All →</a>
+          </div>
+
+          <!-- Banner Image -->
+          <div class="row mt-3">
+            <div class="col-12">
+              <img src="https://www.boat-lifestyle.com/cdn/shop/files/NIrvana-Strips_1600x.png?v=1758277296"
+                alt="Nirvana Banner" class="banner-img">
+            </div>
+          </div>
+        </div>
+        <div class="container my-4">
+          <!-- Header -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="section-title">Top Picks <b>For You</b></h3>
+            <a href="#" class="view-all">View All →</a>
+          </div>
+
+          <!-- Tabs -->
+          <ul class="nav nav-pills mb-3">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">New Launches</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Personalisation</a>
+            </li>
+          </ul>
+
+          <!-- Product Cards -->
+          <div class="row g-3">
+            <!-- Card 1 -->
+            <div class="col-md-4 col-lg-2">
+              <div class="card product-card position-relative">
+                <span class="badge-new">New Launch</span>
+                <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/7050D_lifestyle.png?v=1758173174"
+                  class="card-img-top" alt="Product">
+                <div class="highlight-label">700W RMS Sound</div>
+                <div class="card-body">
+                  <h6 class="card-title">boAt Aavante Prime 5.1 7050D</h6>
+                  <p class="price">₹18,999</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-md-4 col-lg-2">
+              <div class="card product-card position-relative">
+                <span class="badge-new">New Launch</span>
+                <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/Chrome_Endeavour.png?v=1758034475"
+                  class="card-img-top" alt="Product">
+                <div class="highlight-label">AI Coach</div>
+                <div class="card-body">
+                  <h6 class="card-title">boAt Chrome Endeavour</h6>
+                  <p class="price">₹3,799</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Repeat cards as needed -->
+          </div>
+        </div>
+        <div class="container mt-4">
+          <h2 class="section-title">Recently <span>viewed</span></h2>
+
+          <div class="row g-4">
+            <!-- Product 1 -->
+            <div class="col-md-4">
+              <div class="card product-card position-relative">
+                <span class="badge-custom">🚀 New Launch</span>
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/Aavante_Prime_7.1.4_7050DA.png?v=1757914102"
+                  class="card-img-top product-img" alt="Product 1">
+                <div class="highlight-text">700W RMS Sound</div>
+                <div class="card-body">
+                  <h6 class="card-title">boAt Aavante Prime 7.1.4 7050DA</h6>
+                  <p class="price">₹29,999 <span class="old-price">₹89,990</span> <span class="discount">67% off</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="col-md-4">
+              <div class="card product-card position-relative">
+                <span class="badge-custom">🚀 New Launch</span>
+                <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/RPD_Aavante_2.1_1650.png?v=1756711893"
+                  class="card-img-top product-img" alt="Product 2">
+                <div class="highlight-text">160W R.M.S</div>
+                <div class="card-body">
+                  <h6 class="card-title">boAt Aavante 2.1 1650</h6>
+                  <p class="price">₹6,999 <span class="old-price">₹27,990</span> <span class="discount">75% off</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="col-md-4">
+              <div class="card product-card position-relative">
+                <span class="badge-custom">✨ Engraving Available</span>
+                <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/ivy_pro_LR.png?v=1751528349"
+                  class="card-img-top product-img" alt="Product 3">
+                <div class="highlight-text d-flex justify-content-between align-items-center">
+                  <span>50 Hours Playback</span>
+                  <span class="rating">⭐ 4.6</span>
+                </div>
+                <div class="card-body">
+                  <h6 class="card-title">boAt Nirvana Ivy Pro</h6>
+                  <p class="price">₹4,999 <span class="old-price">₹17,990</span> <span class="discount">72% off</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="container my-5">
+          <h2 class="text-center mb-4">Shop by Lifestyle</h2>
+          <div class="row justify-content-center">
+            <div class="col-md-3 col-sm-6 lifestyle-card">
+              <div class="card">
+                <img src="https://www.boat-lifestyle.com/cdn/shop/files/jemmi_d1dd51d5-8b8b-47ad-9920-f8594669cbb2.png?v=1726059408" class="card-img-top" alt="Fitness">
+                <div class="card-body text-center">
+                  <h5 class="card-title">For Fitness</h5>
+                  <a href="#" class="btn btn-primary">View All</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6 lifestyle-card">
+              <div class="card">
+                <img src="https://www.boat-lifestyle.com/cdn/shop/files/Ranveer.png?v=1726038549" class="card-img-top" alt="Party">
+                <div class="card-body text-center">
+                  <h5 class="card-title">For Parties</h5>
+                  <a href="#" class="btn btn-primary">View All</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6 lifestyle-card">
+              <div class="card">
+                <img src="https://www.boat-lifestyle.com/cdn/shop/files/Aman.png?v=1726038424" class="card-img-top" alt="Work">
+                <div class="card-body text-center">
+                  <h5 class="card-title">For Work</h5>
+                  <a href="#" class="btn btn-primary">View All</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3 col-sm-6 lifestyle-card">
+              <div class="card">
+                <img src="https://www.boat-lifestyle.com/cdn/shop/files/YJ.png?v=1726059363" class="card-img-top" alt="Audiophiles">
+                <div class="card-body text-center">
+                  <h5 class="card-title">For Audiophiles</h5>
+                  <a href="#" class="btn btn-primary">View All</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Best Of boAt</h2>
+        <ul class="nav nav-pills mb-4">
+            <li class="nav-item">
+                <a class="nav-link active" href="#">Best Sellers</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Home Theatre Systems & Soundbars</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Top Earbuds</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Top Watches</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">Car Accessories</a>
+            </li>
+        </ul>
+        <div class="row">
+            <!-- Product 1 -->
+            <div class="col-lg-2 col-md-3 col-sm-4 product-card">
+                <div class="card">
+                    <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/131_f04f74fd-45d4-4614-85cf-6ccf69c4cf90.jpg?v=1691395049" class="card-img-top" alt="boAt Airdopes 131">
+                    <div class="card-body text-center">
+                        <div class="badge badge-pill bg-warning mb-2">Engraving Available</div>
+                        <h5 class="card-title">boAt Airdopes 131</h5>
+                        <p class="card-text">60 Hours Playback</p>
+                        <div class="rating">⭐ 4.8</div>
+                        <div class="price">
+                            <span class="price-old">₹2,399</span>
+                            <span class="price-new">₹699</span>
+                        </div>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="col-lg-2 col-md-3 col-sm-4 product-card">
+                <div class="card">
+                    <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/141_ls.jpg?v=1741083860" class="card-img-top" alt="boAt Airdopes 151">
+                    <div class="card-body text-center">
+                        <div class="badge badge-pill bg-warning mb-2">Engraving Available</div>
+                        <h5 class="card-title">boAt Airdopes 151</h5>
+                        <p class="card-text">42 Hours Playback</p>
+                        <div class="rating">⭐ 4.8</div>
+                        <div class="price">
+                            <span class="price-old">₹4,190</span>
+                            <span class="price-new">₹1,099</span>
+                        </div>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="col-lg-2 col-md-3 col-sm-4 product-card">
+                <div class="card">
+                    <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/AD_161.png?v=1745235467" class="card-img-top" alt="boAt Airdopes 161">
+                    <div class="card-body text-center">
+                        <div class="badge badge-pill bg-warning mb-2">Engraving Available</div>
+                        <h5 class="card-title">boAt Airdopes 161</h5>
+                        <p class="card-text">40 Hours Playback</p>
+                        <div class="rating">⭐ 4.8</div>
+                        <div class="price">
+                            <span class="price-old">₹2,490</span>
+                            <span class="price-new">₹999</span>
+                        </div>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 4 -->
+            <div class="col-lg-2 col-md-3 col-sm-4 product-card">
+                <div class="card">
+                    <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/r255pro_55d805bc-f2e1-4861-9533-8eee57081305.jpg?v=1682573437" class="card-img-top" alt="boAt Rockerz 255 Pro+">
+                    <div class="card-body text-center">
+                        <div class="badge badge-pill bg-info mb-2">Bestseller</div>
+                        <h5 class="card-title">boAt Rockerz 255 Pro+</h5>
+                        <p class="card-text">60 Hours Playback</p>
+                        <div class="rating">⭐ 4.8</div>
+                        <div class="price">
+                            <span class="price-old">₹3,990</span>
+                            <span class="price-new">₹1,299</span>
+                        </div>
+                        <button class="btn btn-primary">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <!-- More products here... -->
+        </div>
+    </div>
+    <div class="container py-5">
+  <div class="blog-header">
+    <h2>Blogs</h2>
+    <a href="#" class="text-decoration-none">View All →</a>
+  </div>
+
+  <!-- Tabs -->
+  <ul class="nav nav-pills mb-4">
+    <li class="nav-item">
+      <a class="nav-link active" href="#">Popular</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="#">Latest</a>
+    </li>
+  </ul>
+
+  <!-- Blog Cards -->
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="card blog-card">
+        <img src="https://www.boat-lifestyle.com/cdn/shop/articles/Gaming_Earbuds_for_Travel-_Compact_and_Portable_Gaming_Solutions_600x.png?v=1711005465" alt="Blog 1">
+        <div class="card-body">
+          <p class="date">21 Mar, 2024</p>
+          <h5>Gaming Earbuds for Travel: Compact and Portable Gaming Solutions</h5>
+          <p>When nothing can stop a gamer from entering the arena, we have got gaming earbuds so they...</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3">
+      <div class="card blog-card">
+        <img src="https://www.boat-lifestyle.com/cdn/shop/articles/BLOG4_600x.png?v=1709795916" alt="Blog 2">
+        <div class="card-body">
+          <p class="date">08 Mar, 2024</p>
+          <h5>How To Create Watch Faces Using The Watch Face Studio</h5>
+          <p>Why stick to a few watch faces on your smartwatch when you can many. Check out our...</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3">
+      <div class="card blog-card">
+        <img src="https://www.boat-lifestyle.com/cdn/shop/articles/ANC_for_Work-_How_Noise-Canceling_Headphones_Can_Boost_Productivity_600x.png?v=1709883646" alt="Blog 3">
+        <div class="card-body">
+          <p class="date">13 Mar, 2024</p>
+          <h5>ANC for Work: How Noise-Cancelling Headphones Can Boost Productivity</h5>
+          <p>Noise at the workplace can become annoying sometimes. Don’t worry, we have a one...</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-md-3">
+      <div class="card blog-card">
+        <img src="https://www.boat-lifestyle.com/cdn/shop/articles/Nirvana_Crystl_4904eae8-5153-4b00-a04d-2f6ab75853bc_600x.png?v=1758284874" alt="Blog 4">
+        <div class="card-body">
+          <p class="date">19 Sep, 2025</p>
+          <h5>How to Choose the Right boAt Earbuds Based on Your Lifestyle</h5>
+          <p>Earbuds do more than just play music; they’ve become a part of how we live. From early-mornin...</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container py-5">
+  <h3 class="press-title">In the <span>Press</span></h3>
+
+  <div id="pressCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="row g-3 align-items-center press-section">
+          <div class="col-md-5">
+            <div class="press-logo">
+              <img src="https://www.boat-lifestyle.com/cdn/shop/files/Fashion_Network_231x.png?v=1705038134" alt="Press Logo">
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="press-quote">
+              <i class="bi bi-quote"></i>
+              <p>boAt is the first company from the consumer lifestyle electronics industry to collaborate with the ICEA to bring out the Indigenous IP.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="row g-3 align-items-center press-section">
+          <div class="col-md-5">
+            <div class="press-logo">
+              <img src="https://www.boat-lifestyle.com/cdn/shop/files/Business_World_231x.png?v=1705038093" alt="Press Logo">
+            </div>
+          </div>
+          <div class="col-md-7">
+            <div class="press-quote">
+              <i class="bi bi-quote"></i>
+              <p>boAt continues to innovate in the audio tech space, creating products that resonate with youth culture in India.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#pressCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#pressCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+</div>
+<!-- Footer -->
+<footer class="footer pt-5">
+  <div class="container">
+
+    <!-- Top Section -->
+    <div class="row mb-5">
+      <div class="col-md-4">
+        <img src="https://cdn.shopify.com/s/files/1/0057/8938/4802/files/boAt_logo_black_830768d4-b3b0-4bef-8d5c-494df9bd6cbc.svg?v=1732875809" width="25%" alt="boAt Logo" class="mb-3">
+        <h6>Subscribe to our email alerts!</h6>
+        <form class="d-flex subscribe-box">
+          <input type="email" class="form-control subscribe-input" placeholder="Enter your email address">
+          <button class="btn subscribe-btn" type="submit">
+            <i class="bi bi-arrow-right"></i>
+          </button>
+        </form>
+      </div>
+      <div class="col-md-2">
+        <h6>Shop</h6>
+        <ul>
+          <li><a href="#">True Wireless Earbuds</a></li>
+          <li><a href="#">Wired Headphones</a></li>
+          <li><a href="#">Home Audio</a></li>
+          <li><a href="#">Smart Watches</a></li>
+          <li><a href="#">Misfit Trimmers</a></li>
+          <li><a href="#">Wireless Headphones</a></li>
+          <li><a href="#">Wireless Speakers</a></li>
+          <li><a href="#">Mobile Accessories</a></li>
+          <li><a href="#">TRebel</a></li>
+          <li><a href="#">Refer & Earn</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6>Help</h6>
+        <ul>
+          <li><a href="#">Track Your Order</a></li>
+          <li><a href="#">Warranty & Support</a></li>
+          <li><a href="#">Return Policy</a></li>
+          <li><a href="#">Service Centers</a></li>
+          <li><a href="#">Bulk Orders</a></li>
+          <li><a href="#">Why Buy Direct</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="#">About boAt</a></li>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Read Our Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Investor Relations</a></li>
+          <li><a href="#">Social Responsibility</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Mega Footer Links -->
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <h6>True Wireless Earbuds</h6>
+        <ul>
+          <li><strong>Shop by Features</strong></li>
+          <li><a href="#">Noise Cancelling Earbuds</a></li>
+          <li><a href="#">Best Bluetooth Earbuds</a></li>
+          <li><a href="#">Long Playback Earbuds</a></li>
+        </ul>
+        <ul>
+          <li><strong>Shop by Price</strong></li>
+          <li><a href="#">Under 1000</a></li>
+          <li><a href="#">Under 2000</a></li>
+          <li><a href="#">Under 3000</a></li>
+          <li><a href="#">Under 4000</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6>Smart Watches</h6>
+        <ul>
+          <li><strong>Shop by Features</strong></li>
+          <li><a href="#">Bluetooth Calling Watches</a></li>
+          <li><a href="#">Fitness Trackers</a></li>
+          <li><a href="#">Big Display Watches</a></li>
+        </ul>
+        <ul>
+          <li><strong>Shop by Identity</strong></li>
+          <li><a href="#">Watches for Men</a></li>
+          <li><a href="#">Watches for Women</a></li>
+        </ul>
+        <ul>
+          <li><strong>Shop by Price</strong></li>
+          <li><a href="#">Under 2000</a></li>
+          <li><a href="#">Under 3000</a></li>
+          <li><a href="#">Under 5000</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6>Wireless Speakers</h6>
+        <ul>
+          <li><strong>Shop by Features</strong></li>
+          <li><a href="#">Portable Bluetooth Speakers</a></li>
+          <li><a href="#">Party Speakers</a></li>
+          <li><a href="#">Long Playback Speakers</a></li>
+        </ul>
+        <ul>
+          <li><strong>Shop by Price</strong></li>
+          <li><a href="#">Under 1000</a></li>
+          <li><a href="#">Under 2000</a></li>
+          <li><a href="#">Under 3000</a></li>
+        </ul>
+      </div>
+      <div class="col-md-3">
+        <h6>Powerbanks</h6>
+        <ul>
+          <li><strong>Shop by Features</strong></li>
+          <li><a href="#">Power 5000mAh</a></li>
+          <li><a href="#">Power 10000mAh</a></li>
+          <li><a href="#">Fast Charging Powerbanks</a></li>
+        </ul>
+        <ul>
+          <li><strong>Shop by Price</strong></li>
+          <li><a href="#">Under 500</a></li>
+          <li><a href="#">Under 1000</a></li>
+          <li><a href="#">Under 2000</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="social-icons mb-2">
+        <a href="#"><i class="bi bi-facebook"></i></a>
+        <a href="#"><i class="bi bi-twitter"></i></a>
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-youtube"></i></a>
+        <a href="#"><i class="bi bi-linkedin"></i></a>
+      </div>
+      <p class="mb-1">
+        <a href="#">Privacy Policy</a> | <a href="#">Terms of Use</a> | <a href="#">Warranty Policy</a>
+      </p>
+      <p class="text-muted mb-0">© 2025 boAt Lifestyle. All Rights Reserved.</p>
+    </div>
+
+  </div>
+</footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
